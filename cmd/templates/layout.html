@@ -1,0 +1,64 @@
+{{define "layout"}}<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{block "title" .}}gologin{{end}}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Fira+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #1E293B;
+      --accent: #22C55E;
+      --on-accent: #0F172A;
+      --bg: #0F172A;
+      --fg: #F8FAFC;
+      --card: rgba(27, 35, 54, 0.55);
+      --muted-fg: #94A3B8;
+      --border: rgba(255, 255, 255, 0.12);
+      --border-strong: rgba(255, 255, 255, 0.2);
+      --destructive: #EF4444;
+      --radius: 14px;
+      --blur: 14px;
+    }
+    * { font-family: 'Fira Sans', system-ui, sans-serif; box-sizing: border-box; }
+    body {
+      min-height: 100vh; margin: 0; padding: 16px;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--bg); color: var(--fg);
+      background-image:
+        radial-gradient(800px 400px at 80% -10%, rgba(34,197,94,.12), transparent),
+        radial-gradient(600px 300px at -10% 110%, rgba(30,41,59,.8), transparent);
+      -webkit-font-smoothing: antialiased;
+    }
+    .panel {
+      background: var(--card); border: 1px solid var(--border);
+      backdrop-filter: blur(var(--blur)); -webkit-backdrop-filter: blur(var(--blur));
+      border-radius: var(--radius);
+      box-shadow: 0 20px 60px rgba(0,0,0,.4);
+    }
+    .card-body { padding: 26px; }
+    .form-group { margin-bottom: 18px; }
+    label { display: block; font-size: 13px; font-weight: 500; margin-bottom: 6px; }
+    input {
+      width: 100%; background: rgba(15,23,42,.6); border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px 13px; color: var(--fg); font-size: 14px;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    input::placeholder { color: rgba(148,163,184,.6); }
+    input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(34,197,94,.15); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      border: none; border-radius: 10px; padding: 11px 18px; font-size: 14px; font-weight: 600;
+      cursor: pointer; transition: background .2s, transform .15s, box-shadow .2s;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary { background: var(--accent); color: var(--on-accent); box-shadow: 0 2px 12px rgba(34,197,94,.3); }
+    .btn-primary:hover { background: #16a34a; box-shadow: 0 4px 18px rgba(34,197,94,.4); }
+    .msg { border-radius: 10px; padding: 11px 14px; font-size: 13px; margin-bottom: 16px; }
+    .msg.error { background: rgba(239,68,68,.12); border: 1px solid rgba(239,68,68,.3); color: #fca5a5; }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  </style>
+</head>
+<body>{{template "content" .}}</body>
+</html>{{end}}

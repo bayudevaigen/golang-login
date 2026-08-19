@@ -1,0 +1,24 @@
+{{define "content"}}
+<div class="page-title">Users</div>
+<div class="page-sub">Daftar user terdaftar · {{len .Users}} total</div>
+
+<div class="panel">
+  <div class="card-body">
+    <div class="table-r">
+      <table>
+        <thead><tr><th>ID</th><th>Username</th><th>Role</th><th>Dibuat</th></tr></thead>
+        <tbody>
+          {{range .Users}}
+          <tr>
+            <td class="mono" style="color:var(--muted-fg);">{{.ID}}</td>
+            <td style="font-weight:600;">{{.Username}}</td>
+            <td>{{if .IsAdmin}}<span class="badge badge-admin">admin</span>{{else}}<span class="badge badge-user">user</span>{{end}}</td>
+            <td style="color:var(--muted-fg);">{{.CreatedAt}}</td>
+          </tr>
+          {{end}}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{{end}}

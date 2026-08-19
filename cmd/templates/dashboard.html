@@ -1,0 +1,36 @@
+{{define "content"}}
+<div class="page-title">Good Morning, {{.Username}}</div>
+<div class="page-sub">Welcome to gologin · {{.Now}}</div>
+
+<div class="grid">
+  <div class="stat-card">
+    <div class="stat-label">Total Users</div>
+    <div class="stat-value">{{.UserCount}}</div>
+    <div class="stat-trend trend-up">↑ aktif</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Admin</div>
+    <div class="stat-value">{{.AdminCount}}</div>
+    <div class="stat-trend trend-up">↑ super admin</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Database</div>
+    <div class="stat-value" style="color:var(--accent);">{{.DBStatus}}</div>
+    <div class="stat-trend trend-up">↑ online</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Uptime</div>
+    <div class="stat-value">{{.Uptime}}</div>
+    <div class="stat-trend" style="color:var(--muted-fg);">server berjalan</div>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="card-body">
+    <div style="font-size:15px;font-weight:600;margin-bottom:12px;">Ringkasan</div>
+    <p style="color:var(--muted-fg);font-size:14px;margin:0;">
+      Login sebagai <strong style="color:var(--fg);">{{.Username}}</strong> berhasil. Gunakan menu di samping untuk navigasi.
+    </p>
+  </div>
+</div>
+{{end}}
